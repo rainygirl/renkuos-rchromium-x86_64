@@ -90,9 +90,8 @@ or `sh install.sh --uninstall`.
 
 ## Building
 
-See [AGENTS.md](AGENTS.md). It is cross-built on an Apple Silicon Mac in an
-arm64 Linux container; the V8 snapshot tool runs as a real x86-64 binary
-under Rosetta.
+It is cross-built on an Apple Silicon Mac in an arm64 Linux container; the V8
+snapshot tool runs as a real x86-64 binary under Rosetta.
 
 ## Extensions
 

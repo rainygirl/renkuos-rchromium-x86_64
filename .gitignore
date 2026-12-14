@@ -7,3 +7,5 @@ out/
 __pycache__/
 *.pyc
 /release/
+AGENTS.md
+AGENTS.ko.md

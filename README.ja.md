@@ -84,9 +84,8 @@ pkgman uninstall rchromium
 
 ## ビルド
 
-[AGENTS.md](AGENTS.md) を参照してください。Apple Silicon Mac 上の arm64 Linux
-コンテナでクロスビルドし、V8 のスナップショットツールは Rosetta で実際の
-x86-64 バイナリとして実行します。
+Apple Silicon Mac 上の arm64 Linux コンテナでクロスビルドし、V8 の
+スナップショットツールは Rosetta で実際の x86-64 バイナリとして実行します。
 
 ## 拡張機能
 
