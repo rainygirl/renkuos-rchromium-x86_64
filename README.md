@@ -2,6 +2,13 @@
 
 **English** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+> **Moved.** The x86_64 build now comes from
+> [rainygirl/renkuos-rchromium-arm64](https://github.com/rainygirl/renkuos-rchromium-arm64),
+> which builds both 64-bit ports from one source; see its
+> [docs/X86_64.md](https://github.com/rainygirl/renkuos-rchromium-arm64/blob/main/docs/X86_64.md).
+> This repository is no longer updated. Installing is unchanged:
+> `pkgman install rchromium` from `https://pkgman.rainygirl.com/x86_64`.
+
 Chromium 154 running natively on Haiku x86_64, with a BeAPI toolbar:
 back/forward/reload, an address field, and bookmarks. Noto Sans CJK, Noto Sans
 Arabic and Noto Color Emoji are bundled, so Korean, Japanese, Chinese and Arabic

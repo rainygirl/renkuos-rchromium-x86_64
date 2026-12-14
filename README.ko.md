@@ -2,6 +2,13 @@
 
 [English](README.md) | [日本語](README.ja.md) | **한국어**
 
+> **이전했습니다.** x86_64 빌드는 이제
+> [rainygirl/renkuos-rchromium-arm64](https://github.com/rainygirl/renkuos-rchromium-arm64)에서
+> 나옵니다. 64비트 포트 두 개를 하나의 소스로 빌드합니다. 빌드 방법은
+> [docs/X86_64.md](https://github.com/rainygirl/renkuos-rchromium-arm64/blob/main/docs/X86_64.md)를
+> 보십시오. 이 저장소는 더 이상 갱신하지 않습니다. 설치 방법은 같습니다:
+> `https://pkgman.rainygirl.com/x86_64` 저장소에서 `pkgman install rchromium`.
+
 Haiku x86_64에서 네이티브로 동작하는 Chromium 154입니다. 뒤로/앞으로/새로고침,
 주소 입력란, 북마크로 이루어진 BeAPI 툴바가 붙어 있습니다. Noto Sans CJK, Noto
 Sans Arabic, Noto Color Emoji를 내장해 한국어, 일본어, 중국어, 아랍어 페이지와 컬러
