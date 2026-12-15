@@ -80,6 +80,24 @@ rchromium https://news.naver.com
 Pages are rendered in software, in a single process, without a sandbox
 (Haiku has no seccomp, user namespaces or zygote).
 
+## Low memory and disk use
+
+From package revision 26, when free memory runs low R Chromium drops what
+pages can rebuild (cached images, fonts, JavaScript garbage) and, when it is
+critical, unloads the window unused for the longest; the window stays, its
+title says "(unloaded to free memory)", and the page loads again when you
+switch to it. Its caches are kept to 64 or 256 MB, depending on the free
+space. To free disk space now, close R Chromium and run:
+
+```sh
+rchromium --clean-profile
+```
+
+It deletes only caches, never cookies, history, bookmarks or settings. The
+settings (`memory_pressure`, `discard_after_min`, `disk_cache_mb` in
+`~/config/settings/rchromium/launcher.conf`) are described in the
+[arm64 repository's README](https://github.com/rainygirl/renkuos-rchromium-arm64#low-memory).
+
 ## Uninstall
 
 ```sh

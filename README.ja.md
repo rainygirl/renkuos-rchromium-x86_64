@@ -74,6 +74,24 @@ rchromium https://news.naver.com
 ページはソフトウェアで描画され、シングルプロセス・サンドボックスなしで動作します
 (Haiku には seccomp、user namespace、zygote がありません)。
 
+## メモリ不足とディスク使用量
+
+パッケージのリビジョン 26 から、空きメモリが減ると R Chromium はページが作り
+直せるもの (キャッシュした画像、フォント、JavaScript のガベージ) を手放し、
+深刻になるといちばん長く使っていないウィンドウのページを破棄します。ウィンドウは
+残り、タイトルに "(unloaded to free memory)" が付き、そのウィンドウに切り替えると
+ページを読み込み直します。キャッシュは空き容量に応じて 64 MB または 256 MB に
+保たれます。すぐにディスクを空けるには、R Chromium を閉じてから次を実行します。
+
+```sh
+rchromium --clean-profile
+```
+
+削除するのはキャッシュだけで、Cookie、履歴、ブックマーク、設定には触れません。
+設定 (`~/config/settings/rchromium/launcher.conf` の `memory_pressure`、
+`discard_after_min`、`disk_cache_mb`) は
+[arm64 リポジトリの README](https://github.com/rainygirl/renkuos-rchromium-arm64/blob/main/README.ja.md) で説明しています。
+
 ## アンインストール
 
 ```sh

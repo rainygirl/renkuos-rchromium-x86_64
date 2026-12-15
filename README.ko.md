@@ -71,6 +71,24 @@ rchromium https://news.naver.com
 페이지는 소프트웨어로 렌더링되며, 단일 프로세스로 샌드박스 없이 동작합니다
 (Haiku에는 seccomp, user namespace, zygote가 없습니다).
 
+## 메모리 부족과 디스크 사용량
+
+패키지 리비전 26부터 R Chromium은 여유 메모리가 줄어들면 페이지가 다시 만들 수
+있는 것(캐시한 이미지, 글꼴, JavaScript 가비지)을 버리고, 심각해지면 가장 오래
+쓰지 않은 창의 페이지를 내려놓습니다. 창은 남고 제목에 "(unloaded to free
+memory)"가 붙으며, 그 창으로 돌아가면 페이지를 다시 불러옵니다. 캐시는 여유
+공간에 따라 64 MB 또는 256 MB로 유지됩니다. 지금 바로 디스크 공간을 비우려면
+R Chromium을 닫고 다음을 실행합니다.
+
+```sh
+rchromium --clean-profile
+```
+
+캐시만 지우며 쿠키, 방문 기록, 북마크, 설정은 건드리지 않습니다. 설정
+(`~/config/settings/rchromium/launcher.conf`의 `memory_pressure`,
+`discard_after_min`, `disk_cache_mb`)은
+[arm64 저장소의 README](https://github.com/rainygirl/renkuos-rchromium-arm64/blob/main/README.ko.md)에 설명되어 있습니다.
+
 ## 제거
 
 ```sh
